@@ -45,12 +45,12 @@ function normalize(raw: Record<string, unknown>): MoodEntry {
   return e;
 }
 
-/** Colours for the mood scale. White text on each is at least 4.5:1. */
+/** Colours for the mood scale. The scale text on each is at least 4.5:1, and each is at least 3:1 against the page in both themes. */
 function tint(n: number): string {
-  if (n <= 3) return '#b8402f';
-  if (n <= 5) return '#9a5408';
-  if (n <= 7) return '#2a62b8';
-  return '#17724f';
+  if (n <= 3) return 'light-dark(#b8402f, #ff8f80)';
+  if (n <= 5) return 'light-dark(#9a5408, #f2a54a)';
+  if (n <= 7) return 'light-dark(#2a62b8, #86a9ff)';
+  return 'light-dark(#17724f, #5fcf9a)';
 }
 
 @Component({
@@ -127,7 +127,7 @@ function tint(n: number): string {
     .scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
     .scale button { min-height: 52px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font: 800 18px var(--font); cursor: pointer; padding: 0; }
     .scale button:hover { border-color: var(--c); }
-    .scale button[aria-pressed=true] { background: var(--c); border-color: var(--c); color: #fff; }
+    .scale button[aria-pressed=true] { background: var(--c); border-color: var(--c); color: light-dark(#fff, #0c1124); }
     @media (max-width: 480px) { .scale { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .ends { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
     .mt { margin-top: 14px; }

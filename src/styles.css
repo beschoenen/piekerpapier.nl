@@ -23,6 +23,8 @@
   --danger-ink: light-dark(#ffffff, #1a0c0b);
   --marker: #ffd84a;
   --marker-ink: #1a2140;
+  /* Gap around the highlighter stroke. Dark ink on dark paper is unreadable, so dark mode fills it. */
+  --mark-gap: light-dark(transparent, var(--marker));
   --ok: light-dark(#1b6e4c, #6fd3a5);
   --focus: light-dark(#2340a8, #ffd84a);
   --radius: 14px;
@@ -37,7 +39,8 @@ html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 html.banner-open { scroll-padding-bottom: 190px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); overflow-x: clip; }
 h1, h2, h3 { line-height: 1.1; margin: 0; color: var(--ink); }
-h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; }
+@media (max-width: 520px) { h1 { font-size: 36px; } }
 h2 { font-size: clamp(22px, 3.2vw, 28px); font-weight: 800; }
 h3 { font-size: 19px; font-weight: 600; }
 p { margin: 0 0 12px; }
@@ -51,7 +54,7 @@ a { color: var(--pen); text-underline-offset: 3px; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 .hand { font-family: var(--hand); font-weight: 600; }
-.mark { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); color: var(--marker-ink); }
+.mark { background: linear-gradient(var(--mark-gap) 55%, var(--marker) 55%, var(--marker) 92%, var(--mark-gap) 92%); color: var(--marker-ink); padding-inline: .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .stack > * + * { margin-top: 14px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .between { justify-content: space-between; }
@@ -61,6 +64,8 @@ a { color: var(--pen); text-underline-offset: 3px; }
 /* Ruled paper, and a red margin line that follows the content column. */
 .ruled { background-color: var(--paper); background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
 .margin-line { position: relative; }
+/* Headers with the RuledFit directive: ruling anchored to the bottom edge, and a top border sized so only whole rows show. */
+.ruled.fit { background-image: linear-gradient(transparent 31px, var(--rule) 31px); background-size: 100% 32px; background-origin: border-box; background-position: 0 100%; border-top: var(--fit, 0px) solid transparent; }
 .margin-line::before { content: ''; position: absolute; top: -40px; bottom: -40px; left: 38px; width: 2px; background: var(--margin); }
 @media (max-width: 520px) { .margin-line::before { left: 34px; } }
 
@@ -121,6 +126,8 @@ input[type=range] { width: 100%; accent-color: var(--pen); height: 44px; }
 
 /* Plain page header (pages without an exercise) */
 .page-head { padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+/* Ruled headers end on a ruled line, not on a border next to one. */
+.page-head.ruled { border-bottom: 0; }
 .page-head .narrow { padding-left: 58px; }
 .page-head .lead { font-size: 18px; max-width: 62ch; margin: 12px 0 0; }
 @media (max-width: 520px) { .page-head .narrow { padding-left: 52px; } }

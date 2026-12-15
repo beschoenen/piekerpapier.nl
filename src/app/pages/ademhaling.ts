@@ -51,7 +51,7 @@ const DURATIONS = [1, 3, 5];
       <div class="stage">
         <div class="ring" aria-hidden="true">
           <div class="circle" [class.still]="reduceMotion" [style.transform]="'scale(' + scale() + ')'" [style.transition-duration.s]="running() ? phase().secs : 0.6"></div>
-          <span class="count hand">{{ running() ? count() : '' }}</span>
+          <span class="count">{{ running() ? count() : '' }}</span>
         </div>
         <p class="phase" aria-live="polite">
           @if (running()) { {{ phase().label }} } @else if (finished()) { <ng-container i18n="@@breath.finished">Klaar</ng-container> } @else { <ng-container i18n="@@breath.ready">Druk op Start</ng-container> }
@@ -90,7 +90,8 @@ const DURATIONS = [1, 3, 5];
     .ring { position: relative; width: min(74vw, 320px); aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; }
     .circle { position: absolute; inset: 6%; border-radius: 50%; background: var(--pen); box-shadow: inset 0 -12px 30px rgb(0 0 0 / .18); transition-property: transform; transition-timing-function: ease-in-out; }
     .circle.still { transform: none !important; }
-    .count { position: relative; color: var(--pen-ink); font-size: clamp(44px, 12vw, 60px); line-height: 1; }
+    /* Figtree, not the hand font: its digits are upright and sit evenly, so the count looks centred. text-box trims the line box to the digit height where supported. */
+    .count { position: relative; color: var(--pen-ink); font: 800 clamp(40px, 11vw, 56px)/1 var(--font); font-variant-numeric: tabular-nums; text-box: trim-both cap alphabetic; }
     .phase { font-weight: 800; font-size: clamp(22px, 5vw, 28px); margin: 16px 0 0; min-height: 1.4em; text-align: center; }
     .controls { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-top: 10px; }
     .controls > * { flex: none; max-width: 100%; }

@@ -72,14 +72,19 @@ import { Icon } from '../shared/icon';
     .hero { padding: 40px 0 36px; background: var(--sheet); }
     .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
     .lead { font-size: 19px; max-width: 54ch; margin: 18px 0 24px; }
-    .sheet { position: relative; padding: 26px 22px 30px 58px; border-radius: 6px; box-shadow: 0 18px 40px rgb(20 30 80 / .16); transform: rotate(1.2deg); }
+    /*
+     * Ruled sheet: every line box is one 32px row and the padding is one row on top and one empty row at the bottom,
+     * so the sheet always shows whole rows. Caveat (ascender .96em, descender .3em) is moved down so each baseline
+     * sits 2px above its ruled line, as in the exercise header.
+     */
+    .sheet { position: relative; padding: 32px 22px 32px 58px; border-radius: 6px; box-shadow: 0 18px 40px rgb(20 30 80 / .16); transform: rotate(1.2deg); }
     .sheet::before { content: ''; position: absolute; top: 0; bottom: 0; left: 38px; width: 2px; background: var(--margin); }
-    .sheet p { margin: 0; line-height: 32px; font-size: 27px; color: var(--pen); }
+    .sheet p { margin: 0; line-height: 32px; font-size: 27px; color: var(--pen); position: relative; top: 5px; }
     .l1 { color: var(--muted) !important; }
     .l2, .l5 { margin-top: 32px !important; }
     .l5 { color: var(--ink) !important; }
     .clip { position: absolute; top: -14px; left: 50%; width: 90px; height: 26px; margin-left: -45px; background: color-mix(in srgb, var(--marker) 70%, transparent); transform: rotate(-3deg); }
-    .tag { text-align: end; color: var(--danger) !important; font-size: 22px !important; transform: rotate(-4deg); margin-top: 8px !important; }
+    .tag { text-align: end; color: var(--danger) !important; font-size: 22px !important; transform: rotate(-4deg); top: 6.5px !important; }
     @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
     .cat { padding-top: 44px; }

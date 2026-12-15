@@ -47,7 +47,7 @@ export interface SavedItem {
   styles: `
     ul { list-style: none; margin: 0; padding: 0; }
     li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--rule); }
-    li.active strong { background: linear-gradient(transparent 55%, var(--marker) 55%); color: var(--marker-ink); }
+    li.active strong { background: linear-gradient(var(--mark-gap) 55%, var(--marker) 55%); color: var(--marker-ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .txt { flex: 1 1 240px; display: grid; }
     .count { font-size: 26px; color: var(--pen); }
   `,

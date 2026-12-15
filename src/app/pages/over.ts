@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT_EMAIL, REPO_URL, SITE_OWNER } from '../core/i18n';
+import { RuledFit } from '../shared/ruled-fit';
 
 @Component({
   selector: 'pp-over',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, RuledFit],
   template: `
-    <header class="page-head ruled">
+    <header class="page-head" ppRuledFit>
       <div class="narrow margin-line">
         <h1 i18n="@@about.title">Over en hulp</h1>
         <p class="lead" i18n="@@about.lead">Piekerpapier is een verzameling zelfhulpoefeningen. Het kan je helpen je gedachten te ordenen. Het is geen behandeling en geen vervanging voor hulp van een professional.</p>

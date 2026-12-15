@@ -19,9 +19,18 @@ interface PieEntry extends Entry {
   inzicht: string;
 }
 
-/** Slice colours: each at least 3:1 against white and readable as a slider accent. */
-const COLORS = ['#2340a8', '#1b7a55', '#7a4fc9', '#b25600', '#1f7fa8', '#a3426b', '#5b6683', '#7f6a00'];
-const SELF = '#c8463e';
+/** Slice colours: each at least 3:1 against the page in light and in dark mode, and readable as a slider accent. */
+const COLORS = [
+  'light-dark(#2340a8, #8ea6ff)',
+  'light-dark(#1b7a55, #5cc99a)',
+  'light-dark(#7a4fc9, #b99cff)',
+  'light-dark(#b25600, #f0a050)',
+  'light-dark(#1f7fa8, #5cc0e6)',
+  'light-dark(#a3426b, #ec8db4)',
+  'light-dark(#5b6683, #a3abc9)',
+  'light-dark(#7f6a00, #d4bd45)',
+];
+const SELF = 'light-dark(#c8463e, #ff8a80)';
 
 interface Slice {
   naam: string;
@@ -98,7 +107,7 @@ const factorName = (f: Factor, i: number) => f.naam.trim() || $localize`:@@pie.f
           <div class="pie-row">
             <svg viewBox="-110 -110 220 220" class="pie" role="img" [attr.aria-label]="t.yourShare(self())">
               @for (s of slices(); track $index) {
-                <path [attr.d]="s.d" [attr.fill]="s.color" stroke="var(--paper)" stroke-width="2" />
+                <path [attr.d]="s.d" [style.fill]="s.color" stroke="var(--paper)" stroke-width="2" />
               }
               @if (slices().length === 0) {
                 <circle r="100" fill="var(--rule)" />

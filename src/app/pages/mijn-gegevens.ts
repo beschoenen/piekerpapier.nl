@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { currentLocale } from '../core/i18n';
 import { isObject, Storage, toDateKey } from '../core/storage';
 import { Toast } from '../core/toast';
+import { RuledFit } from '../shared/ruled-fit';
 
 interface Backup {
   app: 'piekerpapier';
@@ -56,8 +57,9 @@ function validate(raw: unknown): Backup | null {
 @Component({
   selector: 'pp-mijn-gegevens',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RuledFit],
   template: `
-    <header class="page-head ruled">
+    <header class="page-head" ppRuledFit>
       <div class="narrow margin-line">
         <h1 i18n="@@data.title">Mijn gegevens</h1>
         <p class="lead" i18n="@@data.lead">Alles wat je invult staat alleen in deze browser, op dit apparaat. Wij kunnen er niet bij. Iedereen die dit apparaat en deze browser gebruikt, kan het wel zien. Wil je je gegevens bewaren of meenemen naar een ander apparaat? Maak dan een back-up.</p>

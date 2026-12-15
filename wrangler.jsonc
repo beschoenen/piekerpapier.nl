@@ -1,0 +1,13 @@
+// Cloudflare Workers configuration: a static site with no Worker code.
+// `npm run build` writes the site to dist/piekerpapier/browser.
+{
+  "name": "piekerpapier-nl",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist/piekerpapier/browser",
+    // Unknown URLs get the nearest 404.html (/ or /en/) with status 404.
+    "not_found_handling": "404-page",
+    // /g-schema serves g-schema.html; /en/ serves en/index.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

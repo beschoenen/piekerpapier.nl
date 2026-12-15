@@ -1,0 +1,62 @@
+<a class="skip" href="#inhoud" i18n="@@app.skip">Naar de inhoud</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a routerLink="/" class="logo" (click)="menuOpen.set(false)" i18n-aria-label="@@app.logoLabel" aria-label="Piekerpapier, naar de startpagina">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+        <path d="M6 4h15l6 6v18H6z" fill="var(--paper)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M21 4v6h6" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M10 15h12M10 19.5h12M10 24h7" stroke="var(--rule)" stroke-width="1.6" />
+        <path d="M9.5 19c2-3 3.5 2 5.5-1s3.5 1.5 6.5-2" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span aria-hidden="true">piekerpapier</span>
+    </a>
+    <button type="button" class="menu-btn btn sm quiet" [attr.aria-expanded]="menuOpen()" aria-controls="hoofdmenu" (click)="toggleMenu($event)" i18n="@@app.menu">
+      Menu
+    </button>
+    <nav id="hoofdmenu" [class.open]="menuOpen()" i18n-aria-label="@@app.navLabel" aria-label="Hoofdmenu" (click)="$event.stopPropagation()">
+      <a routerLink="/" [class.on]="onExercises()" [attr.aria-current]="onExercises() ? 'page' : null" (click)="menuOpen.set(false)" i18n="@@app.nav.exercises">Oefeningen</a>
+      <a routerLink="/mijn-gegevens" routerLinkActive="on" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)" i18n="@@app.nav.data">Mijn gegevens</a>
+      <a routerLink="/over" routerLinkActive="on" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)" i18n="@@app.nav.about">Over en hulp</a>
+    </nav>
+  </div>
+</header>
+
+@if (showBanner()) {
+  <aside class="banner" i18n-aria-label="@@app.banner.label" aria-label="Privacy">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+    <p i18n="@@app.banner.text">Alles wat je invult blijft <strong>alleen op dit apparaat</strong>. Er gaat niets naar een server. <a routerLink="/over" fragment="privacy">Meer over privacy</a></p>
+    <button type="button" class="btn sm" (click)="closeBanner()" i18n="@@app.banner.ok">Begrepen</button>
+  </aside>
+}
+
+<main id="inhoud" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <section aria-labelledby="hulp-titel">
+      <h2 class="hand big" id="hulp-titel" i18n="@@app.foot.helpTitle">Gaat het niet goed?</h2>
+      <p i18n="@@app.foot.113">Denk je aan zelfmoord? Bel gratis <strong>113</strong> of <strong>0800-0113</strong>, of chat via <a href="https://www.113.nl" rel="noopener">113.nl</a>. Dag en nacht, anoniem.</p>
+      <p i18n="@@app.foot.luisterlijn">Behoefte aan een luisterend oor? De Luisterlijn: <strong>088 0767 000</strong>, dag en nacht.</p>
+      <p i18n="@@app.foot.112">Bij direct gevaar: bel <strong>112</strong>.</p>
+    </section>
+    <section aria-labelledby="over-titel">
+      <h2 class="hand big" id="over-titel" i18n="@@app.foot.aboutTitle">Over piekerpapier</h2>
+      <p i18n="@@app.foot.about">Zelfhulpoefeningen die alleen op jouw apparaat werken. Geen account, geen cookies, geen tracking.</p>
+      <p i18n="@@app.foot.notTreatment">Piekerpapier is geen behandeling. Praat bij klachten die blijven met je huisarts.</p>
+      @if (otherLocales.length) {
+        <p class="langs">
+          <span class="sr" i18n="@@app.foot.language">Taal:</span>
+          @for (l of otherLocales; track l.code) {
+            <a [href]="localeHref(l)" [attr.hreflang]="l.code" [attr.lang]="l.code">{{ l.label }}</a>
+          }
+        </p>
+      }
+      <p class="small" i18n="@@app.foot.meta">&copy; {{ year }} piekerpapier.nl &middot; <a routerLink="/over" fragment="open-source">open source</a> &middot; <a routerLink="/over" fragment="privacy">privacy</a></p>
+    </section>
+  </div>
+</footer>
+
+<div class="toast" [class.on]="toast.message()" role="status" aria-live="polite">{{ toast.message() }}</div>

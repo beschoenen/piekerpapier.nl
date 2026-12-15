@@ -1,0 +1,126 @@
+/* Piekerpapier house style: a school notebook. Ballpoint blue ink, ruled lines, a red margin and a yellow highlighter. */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/800.css';
+@import '@fontsource/caveat/600.css';
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #10152a);
+  --sheet: light-dark(#f4f6fc, #171e38);
+  --ink: light-dark(#1a2140, #e7ebfb);
+  --pen: light-dark(#2340a8, #9fb4ff);
+  --pen-ink: light-dark(#ffffff, #0c1124);
+  --muted: light-dark(#535b7c, #a3abc9);
+  /* Ruled lines: decorative, low contrast on purpose. */
+  --rule: light-dark(#d7e0f4, #26305a);
+  /* Edges of fields and chips: at least 3:1 against paper and sheet. */
+  --line: light-dark(#7a83a5, #6b76a0);
+  /* Red margin line: decorative only. */
+  --margin: light-dark(#e2665f, #f08a83);
+  /* Red for text and danger buttons: at least 4.5:1. */
+  --danger: light-dark(#b3332a, #ff9d96);
+  --danger-ink: light-dark(#ffffff, #1a0c0b);
+  --marker: #ffd84a;
+  --marker-ink: #1a2140;
+  --ok: light-dark(#1b6e4c, #6fd3a5);
+  --focus: light-dark(#2340a8, #ffd84a);
+  --radius: 14px;
+  --hand: 'Caveat', 'Comic Sans MS', cursive;
+  --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+html.banner-open { scroll-padding-bottom: 190px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); overflow-x: clip; }
+h1, h2, h3 { line-height: 1.1; margin: 0; color: var(--ink); }
+h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(22px, 3.2vw, 28px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 600; }
+p { margin: 0 0 12px; }
+a { color: var(--pen); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+[tabindex='-1']:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+.narrow { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.hand { font-family: var(--hand); font-weight: 600; }
+.mark { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); color: var(--marker-ink); }
+.stack > * + * { margin-top: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Ruled paper, and a red margin line that follows the content column. */
+.ruled { background-color: var(--paper); background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
+.margin-line { position: relative; }
+.margin-line::before { content: ''; position: absolute; top: -40px; bottom: -40px; left: 38px; width: 2px; background: var(--margin); }
+@media (max-width: 520px) { .margin-line::before { left: 34px; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 999px;
+  border: 2px solid var(--pen); background: transparent; color: var(--pen);
+  font: 600 16px var(--font); cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn:hover { background: color-mix(in srgb, var(--pen) 10%, transparent); }
+.btn.pri { background: var(--pen); color: var(--pen-ink); }
+.btn.pri:hover { background: color-mix(in srgb, var(--pen) 88%, black); }
+.btn.quiet { border-color: var(--line); color: var(--ink); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.danger.sure { background: var(--danger); color: var(--danger-ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+
+/* Fields */
+label.f { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+label.f .hint, .hint { font-weight: 400; color: var(--muted); font-size: 14px; margin-inline-start: .3em; }
+input[type=text], input[type=date], input[type=time], input[type=number], textarea, select {
+  width: 100%; min-height: 46px; font: 16px/1.5 var(--font); color: var(--ink);
+  padding: 10px 13px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper);
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: var(--pen); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pen) 30%, transparent); }
+::placeholder { color: var(--muted); opacity: .8; }
+input[type=range] { width: 100%; accent-color: var(--pen); height: 44px; }
+
+/* Cards and steps */
+.card { background: var(--sheet); border-radius: var(--radius); padding: 18px; }
+.step { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; background: var(--sheet); border-radius: var(--radius); padding: 18px; }
+.step + .step { margin-top: 12px; }
+.num { width: 46px; height: 46px; border-radius: 50%; background: var(--pen); color: var(--pen-ink); display: grid; place-items: center; font: 600 26px/1 var(--hand); }
+.num.alt { background: var(--marker); color: var(--marker-ink); }
+.step h2 { font-size: 20px; font-weight: 800; }
+.step h3 { font-size: 16px; font-weight: 800; }
+.step .q { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+.lbl { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+@media (max-width: 520px) { .step { grid-template-columns: minmax(0, 1fr); padding: 16px; } .num { width: 38px; height: 38px; font-size: 22px; } }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 15px var(--font); cursor: pointer; }
+.chip:hover { border-color: var(--pen); }
+.chip[aria-pressed=true] { background: var(--pen); border-color: var(--pen); color: var(--pen-ink); }
+.chip:disabled { opacity: .5; cursor: default; }
+
+/* Toolbar under a form */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+.status { margin: 0 0 12px; }
+
+/* Section rhythm on exercise pages */
+.section { padding-block: 28px; }
+.section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+
+/* Plain page header (pages without an exercise) */
+.page-head { padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
+.page-head .narrow { padding-left: 58px; }
+.page-head .lead { font-size: 18px; max-width: 62ch; margin: 12px 0 0; }
+@media (max-width: 520px) { .page-head .narrow { padding-left: 52px; } }

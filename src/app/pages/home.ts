@@ -22,7 +22,7 @@ import { Icon } from '../shared/icon';
           </div>
         </div>
 
-        <div class="sheet ruled" aria-hidden="true">
+        <div class="sheet ruled" aria-hidden="true" data-nosnippet>
           <span class="clip"></span>
           <p class="hand l1"><s i18n="@@home.sheet.1">Wat als het morgen helemaal misgaat?</s></p>
           <p class="hand l2" i18n="@@home.sheet.2">Wat weet ik echt?</p>
